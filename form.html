@@ -1,0 +1,303 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Optik Cevap Formu</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>@page{size:A4 portrait;margin:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#cbd5e1;font-family:Arial,sans-serif}
+.page{position:relative;width:210mm;height:297mm;background:#fff;overflow:hidden}
+@media screen{.page{margin:96px auto 20px;box-shadow:0 2px 12px #0006}}
+.bar{position:fixed;top:0;left:0;right:0;padding:8px;background:#0f172a;color:#fff;text-align:center;font-size:14px}
+.bar button{font-size:15px;padding:6px 12px;margin:2px 4px}.b.f{background:#1f2c8f;border-color:#1f2c8f;color:transparent}.b{cursor:pointer}@media print{.b{cursor:auto}}
+@media print{body{background:#fff}.bar{display:none}.page{margin:0;box-shadow:none}}
+.m{position:absolute;width:9mm;height:9mm;margin:-4.5mm 0 0 -4.5mm;border:1.7mm solid #000;box-sizing:border-box}.ci{border-radius:50%}
+.wb{position:absolute;width:6.4mm;height:6.4mm;margin:-3.2mm 0 0 -3.2mm;border:.25mm solid #222;box-sizing:border-box;font:bold 4.6mm/5.8mm Arial;text-align:center;color:#111}.b{position:absolute;width:4.8mm;height:4.8mm;margin:-2.4mm 0 0 -2.4mm;border:.25mm solid #222;border-radius:50%;box-sizing:border-box;font:normal 2.3mm/4.3mm Arial;text-align:center;color:#8a8a8a}
+.t{position:absolute;white-space:nowrap;color:#000}.n{position:absolute;font:3mm/3mm Arial;margin:-1.5mm 0 0 0;text-align:right;width:7mm}
+.nm{position:absolute;left:48mm;top:27mm;width:137mm;height:7mm;border:0;border-bottom:.3mm solid #000;background:transparent;font:4.2mm Arial;color:#1f2c8f;outline:0;padding:0 1mm;border-radius:0}body.scr{background:#fff;overflow:hidden}body.scr .bar{display:none}body.scr .page{position:fixed;left:50%;top:50%;margin:0;box-shadow:none}
+#strip{display:none;position:fixed;left:0;right:0;bottom:0;height:56px;background:#e5e7eb;border-top:1px solid #9ca3af;padding:6px;gap:6px;align-items:center;z-index:9;font-family:Arial,sans-serif}body.scr #strip{display:flex}
+#strip input,.bar input{font-size:18px;padding:6px 8px;border-radius:6px;border:1px solid #6b7280;width:11em;letter-spacing:2px}#strip input{flex:1 1 auto;width:auto;min-width:0}#strip button{flex:0 0 auto;font-size:14px;padding:8px 8px;border-radius:6px;border:1px solid #6b7280;background:#fff;color:#111}
+@media print{#strip{display:none!important}}@media print{.nm::placeholder{color:transparent}}
+</style></head><body><div class="bar"><button onclick="print()">Yazdır</button><input id="noin" inputmode="numeric" pattern="[0-9]*" maxlength="9" autocomplete="off" placeholder="Öğrenci no (9 hane)" oninput="typeNo(this.value)"><button onclick="typeNo('000000000')">Anahtar no (000000000)</button><button onclick="clr()">Temizle</button> Numara: <b id="nolbl" style="font-family:monospace;letter-spacing:2px">_________</b><button onclick="scrOpen()">Ekran modu (telefonla okut)</button><br>Baloncuklara dokunarak/tıklayarak doldurabilir veya yazdırıp kalemle işaretleyebilirsiniz. Yazdırma: ölçek %100, kenar boşluğu "Yok". Ekran modunda klavyeyle numara girebilir, "Çık" veya Esc ile çıkabilirsiniz.</div><div class="page">
+<i class="m" style="left:12mm;top:12mm"></i><i class="m" style="left:198mm;top:12mm"></i><i class="m" style="left:12mm;top:285mm"></i><i class="m ci" style="left:198mm;top:285mm"></i>
+<div class="t" style="left:0;width:210mm;top:14mm;text-align:center;font:bold 5mm Arial">OPTİK CEVAP FORMU</div>
+<div class="t" style="left:0;width:210mm;top:21mm;text-align:center;font:2.6mm Arial">Kutucukları koyu renkli kalemle tamamen doldurun. Her soru için yalnızca bir seçenek işaretleyin.</div>
+<div class="t" style="left:25mm;top:29mm;font:bold 3.4mm Arial">Adı Soyadı:</div><input class="nm" id="nm" maxlength="60" placeholder="Adınızı ve soyadınızı yazın (veya yazdırıp kalemle yazın)">
+<div class="t" style="left:25mm;top:41mm;font:bold 3.2mm Arial">Öğrenci Numarası (9 Haneyi Kodlayın):</div>
+<div class="t" style="left:30mm;top:84mm;font:2.4mm Arial;letter-spacing:.3mm">NUMARA</div>
+<div class="t" style="left:25mm;top:122mm;font:bold 2.6mm Arial">CEVAPLAR</div>
+<div class="t" style="left:0;width:210mm;top:262mm;text-align:center;font:2.2mm Arial">Optik okuyucu için kenarlardaki dört köşe işaretini kirletmeyin, kesmeyin ve katlamayın.</div>
+<i class="wb" style="left:73mm;top:51mm"></i>
+<i class="wb" style="left:81mm;top:51mm"></i>
+<i class="wb" style="left:89mm;top:51mm"></i>
+<i class="wb" style="left:97mm;top:51mm"></i>
+<i class="wb" style="left:105mm;top:51mm"></i>
+<i class="wb" style="left:113mm;top:51mm"></i>
+<i class="wb" style="left:121mm;top:51mm"></i>
+<i class="wb" style="left:129mm;top:51mm"></i>
+<i class="wb" style="left:137mm;top:51mm"></i>
+<i class="b" style="left:73mm;top:58.0mm">0</i>
+<i class="b" style="left:73mm;top:64.4mm">1</i>
+<i class="b" style="left:73mm;top:70.8mm">2</i>
+<i class="b" style="left:73mm;top:77.2mm">3</i>
+<i class="b" style="left:73mm;top:83.6mm">4</i>
+<i class="b" style="left:73mm;top:90.0mm">5</i>
+<i class="b" style="left:73mm;top:96.4mm">6</i>
+<i class="b" style="left:73mm;top:102.8mm">7</i>
+<i class="b" style="left:73mm;top:109.2mm">8</i>
+<i class="b" style="left:73mm;top:115.6mm">9</i>
+<i class="b" style="left:81mm;top:58.0mm">0</i>
+<i class="b" style="left:81mm;top:64.4mm">1</i>
+<i class="b" style="left:81mm;top:70.8mm">2</i>
+<i class="b" style="left:81mm;top:77.2mm">3</i>
+<i class="b" style="left:81mm;top:83.6mm">4</i>
+<i class="b" style="left:81mm;top:90.0mm">5</i>
+<i class="b" style="left:81mm;top:96.4mm">6</i>
+<i class="b" style="left:81mm;top:102.8mm">7</i>
+<i class="b" style="left:81mm;top:109.2mm">8</i>
+<i class="b" style="left:81mm;top:115.6mm">9</i>
+<i class="b" style="left:89mm;top:58.0mm">0</i>
+<i class="b" style="left:89mm;top:64.4mm">1</i>
+<i class="b" style="left:89mm;top:70.8mm">2</i>
+<i class="b" style="left:89mm;top:77.2mm">3</i>
+<i class="b" style="left:89mm;top:83.6mm">4</i>
+<i class="b" style="left:89mm;top:90.0mm">5</i>
+<i class="b" style="left:89mm;top:96.4mm">6</i>
+<i class="b" style="left:89mm;top:102.8mm">7</i>
+<i class="b" style="left:89mm;top:109.2mm">8</i>
+<i class="b" style="left:89mm;top:115.6mm">9</i>
+<i class="b" style="left:97mm;top:58.0mm">0</i>
+<i class="b" style="left:97mm;top:64.4mm">1</i>
+<i class="b" style="left:97mm;top:70.8mm">2</i>
+<i class="b" style="left:97mm;top:77.2mm">3</i>
+<i class="b" style="left:97mm;top:83.6mm">4</i>
+<i class="b" style="left:97mm;top:90.0mm">5</i>
+<i class="b" style="left:97mm;top:96.4mm">6</i>
+<i class="b" style="left:97mm;top:102.8mm">7</i>
+<i class="b" style="left:97mm;top:109.2mm">8</i>
+<i class="b" style="left:97mm;top:115.6mm">9</i>
+<i class="b" style="left:105mm;top:58.0mm">0</i>
+<i class="b" style="left:105mm;top:64.4mm">1</i>
+<i class="b" style="left:105mm;top:70.8mm">2</i>
+<i class="b" style="left:105mm;top:77.2mm">3</i>
+<i class="b" style="left:105mm;top:83.6mm">4</i>
+<i class="b" style="left:105mm;top:90.0mm">5</i>
+<i class="b" style="left:105mm;top:96.4mm">6</i>
+<i class="b" style="left:105mm;top:102.8mm">7</i>
+<i class="b" style="left:105mm;top:109.2mm">8</i>
+<i class="b" style="left:105mm;top:115.6mm">9</i>
+<i class="b" style="left:113mm;top:58.0mm">0</i>
+<i class="b" style="left:113mm;top:64.4mm">1</i>
+<i class="b" style="left:113mm;top:70.8mm">2</i>
+<i class="b" style="left:113mm;top:77.2mm">3</i>
+<i class="b" style="left:113mm;top:83.6mm">4</i>
+<i class="b" style="left:113mm;top:90.0mm">5</i>
+<i class="b" style="left:113mm;top:96.4mm">6</i>
+<i class="b" style="left:113mm;top:102.8mm">7</i>
+<i class="b" style="left:113mm;top:109.2mm">8</i>
+<i class="b" style="left:113mm;top:115.6mm">9</i>
+<i class="b" style="left:121mm;top:58.0mm">0</i>
+<i class="b" style="left:121mm;top:64.4mm">1</i>
+<i class="b" style="left:121mm;top:70.8mm">2</i>
+<i class="b" style="left:121mm;top:77.2mm">3</i>
+<i class="b" style="left:121mm;top:83.6mm">4</i>
+<i class="b" style="left:121mm;top:90.0mm">5</i>
+<i class="b" style="left:121mm;top:96.4mm">6</i>
+<i class="b" style="left:121mm;top:102.8mm">7</i>
+<i class="b" style="left:121mm;top:109.2mm">8</i>
+<i class="b" style="left:121mm;top:115.6mm">9</i>
+<i class="b" style="left:129mm;top:58.0mm">0</i>
+<i class="b" style="left:129mm;top:64.4mm">1</i>
+<i class="b" style="left:129mm;top:70.8mm">2</i>
+<i class="b" style="left:129mm;top:77.2mm">3</i>
+<i class="b" style="left:129mm;top:83.6mm">4</i>
+<i class="b" style="left:129mm;top:90.0mm">5</i>
+<i class="b" style="left:129mm;top:96.4mm">6</i>
+<i class="b" style="left:129mm;top:102.8mm">7</i>
+<i class="b" style="left:129mm;top:109.2mm">8</i>
+<i class="b" style="left:129mm;top:115.6mm">9</i>
+<i class="b" style="left:137mm;top:58.0mm">0</i>
+<i class="b" style="left:137mm;top:64.4mm">1</i>
+<i class="b" style="left:137mm;top:70.8mm">2</i>
+<i class="b" style="left:137mm;top:77.2mm">3</i>
+<i class="b" style="left:137mm;top:83.6mm">4</i>
+<i class="b" style="left:137mm;top:90.0mm">5</i>
+<i class="b" style="left:137mm;top:96.4mm">6</i>
+<i class="b" style="left:137mm;top:102.8mm">7</i>
+<i class="b" style="left:137mm;top:109.2mm">8</i>
+<i class="b" style="left:137mm;top:115.6mm">9</i>
+<span class="n" style="left:19mm;top:135mm">1.</span>
+<i class="b" style="left:28mm;top:135mm">A</i>
+<i class="b" style="left:36mm;top:135mm">B</i>
+<i class="b" style="left:44mm;top:135mm">C</i>
+<i class="b" style="left:52mm;top:135mm">D</i>
+<i class="b" style="left:60mm;top:135mm">E</i>
+<span class="n" style="left:19mm;top:146mm">2.</span>
+<i class="b" style="left:28mm;top:146mm">A</i>
+<i class="b" style="left:36mm;top:146mm">B</i>
+<i class="b" style="left:44mm;top:146mm">C</i>
+<i class="b" style="left:52mm;top:146mm">D</i>
+<i class="b" style="left:60mm;top:146mm">E</i>
+<span class="n" style="left:19mm;top:157mm">3.</span>
+<i class="b" style="left:28mm;top:157mm">A</i>
+<i class="b" style="left:36mm;top:157mm">B</i>
+<i class="b" style="left:44mm;top:157mm">C</i>
+<i class="b" style="left:52mm;top:157mm">D</i>
+<i class="b" style="left:60mm;top:157mm">E</i>
+<span class="n" style="left:19mm;top:168mm">4.</span>
+<i class="b" style="left:28mm;top:168mm">A</i>
+<i class="b" style="left:36mm;top:168mm">B</i>
+<i class="b" style="left:44mm;top:168mm">C</i>
+<i class="b" style="left:52mm;top:168mm">D</i>
+<i class="b" style="left:60mm;top:168mm">E</i>
+<span class="n" style="left:19mm;top:179mm">5.</span>
+<i class="b" style="left:28mm;top:179mm">A</i>
+<i class="b" style="left:36mm;top:179mm">B</i>
+<i class="b" style="left:44mm;top:179mm">C</i>
+<i class="b" style="left:52mm;top:179mm">D</i>
+<i class="b" style="left:60mm;top:179mm">E</i>
+<span class="n" style="left:19mm;top:190mm">6.</span>
+<i class="b" style="left:28mm;top:190mm">A</i>
+<i class="b" style="left:36mm;top:190mm">B</i>
+<i class="b" style="left:44mm;top:190mm">C</i>
+<i class="b" style="left:52mm;top:190mm">D</i>
+<i class="b" style="left:60mm;top:190mm">E</i>
+<span class="n" style="left:19mm;top:201mm">7.</span>
+<i class="b" style="left:28mm;top:201mm">A</i>
+<i class="b" style="left:36mm;top:201mm">B</i>
+<i class="b" style="left:44mm;top:201mm">C</i>
+<i class="b" style="left:52mm;top:201mm">D</i>
+<i class="b" style="left:60mm;top:201mm">E</i>
+<span class="n" style="left:19mm;top:212mm">8.</span>
+<i class="b" style="left:28mm;top:212mm">A</i>
+<i class="b" style="left:36mm;top:212mm">B</i>
+<i class="b" style="left:44mm;top:212mm">C</i>
+<i class="b" style="left:52mm;top:212mm">D</i>
+<i class="b" style="left:60mm;top:212mm">E</i>
+<span class="n" style="left:19mm;top:223mm">9.</span>
+<i class="b" style="left:28mm;top:223mm">A</i>
+<i class="b" style="left:36mm;top:223mm">B</i>
+<i class="b" style="left:44mm;top:223mm">C</i>
+<i class="b" style="left:52mm;top:223mm">D</i>
+<i class="b" style="left:60mm;top:223mm">E</i>
+<span class="n" style="left:19mm;top:234mm">10.</span>
+<i class="b" style="left:28mm;top:234mm">A</i>
+<i class="b" style="left:36mm;top:234mm">B</i>
+<i class="b" style="left:44mm;top:234mm">C</i>
+<i class="b" style="left:52mm;top:234mm">D</i>
+<i class="b" style="left:60mm;top:234mm">E</i>
+<span class="n" style="left:81mm;top:135mm">11.</span>
+<i class="b" style="left:90mm;top:135mm">A</i>
+<i class="b" style="left:98mm;top:135mm">B</i>
+<i class="b" style="left:106mm;top:135mm">C</i>
+<i class="b" style="left:114mm;top:135mm">D</i>
+<i class="b" style="left:122mm;top:135mm">E</i>
+<span class="n" style="left:81mm;top:146mm">12.</span>
+<i class="b" style="left:90mm;top:146mm">A</i>
+<i class="b" style="left:98mm;top:146mm">B</i>
+<i class="b" style="left:106mm;top:146mm">C</i>
+<i class="b" style="left:114mm;top:146mm">D</i>
+<i class="b" style="left:122mm;top:146mm">E</i>
+<span class="n" style="left:81mm;top:157mm">13.</span>
+<i class="b" style="left:90mm;top:157mm">A</i>
+<i class="b" style="left:98mm;top:157mm">B</i>
+<i class="b" style="left:106mm;top:157mm">C</i>
+<i class="b" style="left:114mm;top:157mm">D</i>
+<i class="b" style="left:122mm;top:157mm">E</i>
+<span class="n" style="left:81mm;top:168mm">14.</span>
+<i class="b" style="left:90mm;top:168mm">A</i>
+<i class="b" style="left:98mm;top:168mm">B</i>
+<i class="b" style="left:106mm;top:168mm">C</i>
+<i class="b" style="left:114mm;top:168mm">D</i>
+<i class="b" style="left:122mm;top:168mm">E</i>
+<span class="n" style="left:81mm;top:179mm">15.</span>
+<i class="b" style="left:90mm;top:179mm">A</i>
+<i class="b" style="left:98mm;top:179mm">B</i>
+<i class="b" style="left:106mm;top:179mm">C</i>
+<i class="b" style="left:114mm;top:179mm">D</i>
+<i class="b" style="left:122mm;top:179mm">E</i>
+<span class="n" style="left:81mm;top:190mm">16.</span>
+<i class="b" style="left:90mm;top:190mm">A</i>
+<i class="b" style="left:98mm;top:190mm">B</i>
+<i class="b" style="left:106mm;top:190mm">C</i>
+<i class="b" style="left:114mm;top:190mm">D</i>
+<i class="b" style="left:122mm;top:190mm">E</i>
+<span class="n" style="left:81mm;top:201mm">17.</span>
+<i class="b" style="left:90mm;top:201mm">A</i>
+<i class="b" style="left:98mm;top:201mm">B</i>
+<i class="b" style="left:106mm;top:201mm">C</i>
+<i class="b" style="left:114mm;top:201mm">D</i>
+<i class="b" style="left:122mm;top:201mm">E</i>
+<span class="n" style="left:81mm;top:212mm">18.</span>
+<i class="b" style="left:90mm;top:212mm">A</i>
+<i class="b" style="left:98mm;top:212mm">B</i>
+<i class="b" style="left:106mm;top:212mm">C</i>
+<i class="b" style="left:114mm;top:212mm">D</i>
+<i class="b" style="left:122mm;top:212mm">E</i>
+<span class="n" style="left:81mm;top:223mm">19.</span>
+<i class="b" style="left:90mm;top:223mm">A</i>
+<i class="b" style="left:98mm;top:223mm">B</i>
+<i class="b" style="left:106mm;top:223mm">C</i>
+<i class="b" style="left:114mm;top:223mm">D</i>
+<i class="b" style="left:122mm;top:223mm">E</i>
+<span class="n" style="left:81mm;top:234mm">20.</span>
+<i class="b" style="left:90mm;top:234mm">A</i>
+<i class="b" style="left:98mm;top:234mm">B</i>
+<i class="b" style="left:106mm;top:234mm">C</i>
+<i class="b" style="left:114mm;top:234mm">D</i>
+<i class="b" style="left:122mm;top:234mm">E</i>
+<span class="n" style="left:143mm;top:135mm">21.</span>
+<i class="b" style="left:152mm;top:135mm">A</i>
+<i class="b" style="left:160mm;top:135mm">B</i>
+<i class="b" style="left:168mm;top:135mm">C</i>
+<i class="b" style="left:176mm;top:135mm">D</i>
+<i class="b" style="left:184mm;top:135mm">E</i>
+<span class="n" style="left:143mm;top:146mm">22.</span>
+<i class="b" style="left:152mm;top:146mm">A</i>
+<i class="b" style="left:160mm;top:146mm">B</i>
+<i class="b" style="left:168mm;top:146mm">C</i>
+<i class="b" style="left:176mm;top:146mm">D</i>
+<i class="b" style="left:184mm;top:146mm">E</i>
+<span class="n" style="left:143mm;top:157mm">23.</span>
+<i class="b" style="left:152mm;top:157mm">A</i>
+<i class="b" style="left:160mm;top:157mm">B</i>
+<i class="b" style="left:168mm;top:157mm">C</i>
+<i class="b" style="left:176mm;top:157mm">D</i>
+<i class="b" style="left:184mm;top:157mm">E</i>
+<span class="n" style="left:143mm;top:168mm">24.</span>
+<i class="b" style="left:152mm;top:168mm">A</i>
+<i class="b" style="left:160mm;top:168mm">B</i>
+<i class="b" style="left:168mm;top:168mm">C</i>
+<i class="b" style="left:176mm;top:168mm">D</i>
+<i class="b" style="left:184mm;top:168mm">E</i>
+<span class="n" style="left:143mm;top:179mm">25.</span>
+<i class="b" style="left:152mm;top:179mm">A</i>
+<i class="b" style="left:160mm;top:179mm">B</i>
+<i class="b" style="left:168mm;top:179mm">C</i>
+<i class="b" style="left:176mm;top:179mm">D</i>
+<i class="b" style="left:184mm;top:179mm">E</i>
+</div>
+<div id="strip"><input id="noin2" inputmode="numeric" pattern="[0-9]*" maxlength="9" autocomplete="off" placeholder="Öğrenci no (9 hane)" oninput="typeNo(this.value)"><button onclick="typeNo('000000000')">Anahtar</button><button onclick="clr()">Temizle</button><button onclick="scr(false)">Çık</button></div>
+<script>
+const N=[...document.querySelectorAll('.b')].slice(0,90);
+function showNo(){let s='';for(let r=0;r<9;r++){let d='_';for(let c=0;c<10;c++)if(N[r*10+c].classList.contains('f'))d=(d==='_')?c:'?';s+=d;}
+ const e=document.getElementById('nolbl');if(e)e.textContent=s;
+ document.querySelectorAll('.wb').forEach((w,i)=>{w.textContent=/\d/.test(s[i])?s[i]:'';});
+ const v=s.replace(/[_?].*$/,'');['noin','noin2'].forEach(id=>{const x=document.getElementById(id);if(x&&document.activeElement!==x)x.value=v;});}
+document.addEventListener('click',e=>{const b=e.target.closest('.b');if(!b)return;
+ const i=N.indexOf(b);
+ if(i>=0){const on=!b.classList.contains('f');for(let j=Math.floor(i/10)*10;j<Math.floor(i/10)*10+10;j++)N[j].classList.remove('f');if(on)b.classList.add('f');} // numara: basamak başına tek seçim
+ else b.classList.toggle('f');
+ showNo();});
+function clr(){document.querySelectorAll('.b.f').forEach(b=>b.classList.remove('f'));['noin','noin2'].forEach(id=>{const x=document.getElementById(id);if(x)x.value='';});showNo();}
+// Klavyeden numara: yazılan her rakam ilgili basamağın baloncuğunu işaretler
+function typeNo(v){v=String(v||'').replace(/\D/g,'').slice(0,9);
+ N.forEach(b=>b.classList.remove('f'));[...v].forEach((d,i)=>N[i*10+ +d].classList.add('f'));
+ ['noin','noin2'].forEach(id=>{const x=document.getElementById(id);if(x&&x.value!==v)x.value=v;});showNo();
+ if(v.length===9&&document.activeElement&&document.activeElement.tagName==='INPUT')document.activeElement.blur(); /* 9 hane tamamlanınca klavye kapanır */}
+function setNo(v){typeNo(v);}
+function scr(on){document.body.classList.toggle('scr',on);const p=document.querySelector('.page');
+ if(!on){p.style.transform='';p.style.top='';return;}
+ const W=793.7,H=1122.5,SH=60,ah=Math.max(120,innerHeight-SH),s=Math.min(innerWidth/H,ah/W)*0.97;
+ p.style.top=(ah/2)+'px';p.style.transform='translate(-50%,-50%) rotate(-90deg) scale('+s+')';}
+function scrOpen(){scr(true);const x=document.getElementById('noin2');if(x){x.focus();}}
+addEventListener('keydown',e=>{if(e.key==='Escape')scr(false);});
+addEventListener('resize',()=>{if(document.body.classList.contains('scr'))scr(true);});
+showNo();
+if(location.hash==='#ekran')scrOpen();
+</script></body></html>

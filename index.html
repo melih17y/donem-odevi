@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f172a"><meta name="mobile-web-app-capable" content="yes">
+<title>OMR Optik Form Okuyucu</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css"></head><body>
+
+<section id="desktop" hidden>
+  <p class="dmsg">Diğer işlemlerin yapılabilmesi için uygulamanın mobil cihazdan açılması gerekir.</p>
+  <button id="btnPrint" class="btn pri">Optik formu yazdır</button>
+  <a class="btn" href="form.html#ekran" target="_blank" rel="noopener">Formu tam ekranda aç (telefonla ekrandan okutmak için)</a>
+  <iframe id="frm" src="form.html" title="Optik form"></iframe>
+</section>
+
+<main id="app" hidden>
+  <header><h1>📝 OMR Optik Form Okuyucu</h1><p>25 soru · 5 seçenek · 9 haneli öğrenci numarası</p>
+    <a class="btn" href="form.html" target="_blank" rel="noopener">📄 Optik form sayfasını aç / yazdır</a>
+    <button id="btnInstall" class="btn" hidden style="margin-top:6px">⬇ Uygulamayı ana ekrana yükle</button></header>
+  <label class="card chk"><input type="checkbox" id="three" checked>
+    <span><b>ÜÇ AŞAMALI DOĞRULAMA</b><small>Etkinleştirildiğinde cevap anahtarı ve her öğrenci formu art arda üç kez aynı sonucu verene kadar okutulur.</small></span></label>
+  <nav class="tabs"><button data-tab="key" class="on">🔑 Anahtar</button><button data-tab="scan">📷 Öğrenci Tara</button><button data-tab="res">📊 Sonuçlar</button></nav>
+
+  <section id="p-key" class="card">
+    <div id="keyScan"><h2>1. Cevap anahtarını tanımla</h2>
+      <p class="hint">Formu kameraya tutarken formun ÜST KENARI kameranın SOLUNA baksın. Dört köşe işareti kadraja tamamen girsin, form kapalı fener/flaş olmadan net olsun. Öğrenci numarası 000000000 olan form cevap anahtarıdır. İşaretsiz sorular anahtarda boş kabul edilir.</p>
+      <div id="slotKey"></div></div>
+    <div id="keyView" hidden><div class="ok">Cevap anahtarı kaydedildi. Öğrenci formları okutulabilir.</div>
+      <div class="grid" id="keyTiles"></div>
+      <button id="btnKeyDel" class="btn">⟲ Cevap anahtarını sil ve yeniden okut</button></div>
+  </section>
+
+  <section id="p-scan" class="card" hidden>
+    <h2>2. Öğrenci formunu tara</h2>
+    <p class="hint">Önce anahtarı okutun. Formun üst kenarı kameranın soluna baksın. Form algılanınca otomatik okunur; buton gerekmez.</p>
+    <input id="nameIn" class="inp" placeholder="Ad Soyad (isteğe bağlı; yalnızca kayıtsız numara için)">
+    <div id="slotScan"></div>
+    <div id="scanOut"></div>
+  </section>
+
+  <section id="p-res" class="card" hidden>
+    <div class="row"><button id="btnCsv" class="btn pri">CSV indir</button><button id="btnDel" class="btn">Sonuçları sil</button></div>
+    <p class="hint">Sonuçlar bu cihazın tarayıcısında saklanır. Ayrıntı için satıra dokunun.</p>
+    <div id="resSum" class="ok" hidden></div>
+    <div class="legend"><i class="d"></i>Doğru <i class="y"></i>Yanlış <i class="b"></i>Boş <i class="m"></i>Mükerrer</div>
+    <div id="resList"></div>
+  </section>
+
+  <div id="cam" class="cam">
+    <div class="vbox"><video id="vid" playsinline muted></video><canvas id="ov"></canvas>
+      <div id="tick" hidden></div><div id="banner" hidden>↻ Formu döndürün: formun ÜST KENARI kameranın SOLUNA bakmalı.</div></div>
+    <div class="row"><button id="btnCam" class="btn pri">Kamerayı aç</button><button id="btnTorch" class="btn">🔦 Feneri aç</button></div>
+    <div id="tmsg" class="msg" hidden></div>
+    <div id="msg" class="msg">Kamera kapalı.</div>
+  </div>
+  <footer>OMR PWA · Görüntüler cihaz üzerinde işlenir; sunucuya gönderilmez.</footer>
+</main>
+
+<div id="popup" class="pop" hidden><div class="popbox"><div id="popTxt"></div><button id="popClose" class="btn">Kapat</button></div></div>
+<script src="layout.js"></script><script src="omr.js"></script><script src="app.js"></script>
+</body></html>
